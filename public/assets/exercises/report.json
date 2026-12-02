@@ -1,0 +1,122 @@
+{
+ "barbell-squat": {
+  "file": "barbell-squat.jpg",
+  "source": "уже скачан"
+ },
+ "bench-press": {
+  "file": "bench-press.png",
+  "source": "уже скачан"
+ },
+ "deadlift": {
+  "file": "deadlift.jpg",
+  "source": "уже скачан"
+ },
+ "pull-ups": {
+  "file": "pull-ups.jpg",
+  "source": "уже скачан"
+ },
+ "push-ups": {
+  "file": "push-ups.png",
+  "source": "уже скачан"
+ },
+ "plank": {
+  "file": "plank.jpg",
+  "source": "уже скачан"
+ },
+ "dumbbell-press": {
+  "file": "dumbbell-press.jpg",
+  "source": "File:Girl doing dumbbell shoulder press 02.jpg"
+ },
+ "lunges": {
+  "file": "lunges.jpg",
+  "source": "уже скачан"
+ },
+ "biceps-curl": {
+  "file": "biceps-curl.jpg",
+  "source": "уже скачан"
+ },
+ "triceps-extension": {
+  "file": "triceps-extension.jpg",
+  "source": "File:TRX exercise tricep extension 3.jpg"
+ },
+ "leg-press": {
+  "file": "leg-press.jpg",
+  "source": "File:Young man using a leg press machine at the gym.jpg"
+ },
+ "romanian-deadlift": {
+  "file": "romanian-deadlift.jpg",
+  "source": "File:Deadlift (3).JPG"
+ },
+ "lateral-raise": {
+  "file": "lateral-raise.png",
+  "source": "File:Dumbbell-lateral-raises-2.png"
+ },
+ "bent-over-row": {
+  "file": "bent-over-row.jpg",
+  "source": "File:Landmine Bent-Over Rows.jpg"
+ },
+ "dips": {
+  "file": "dips.jpg",
+  "source": "File:Tricep Dip Exercise.jpg"
+ },
+ "crunch": {
+  "file": "crunch.jpg",
+  "source": "File:Personal training sit ups.jpg"
+ },
+ "kettlebell-swing": {
+  "file": "kettlebell-swing.jpg",
+  "source": "File:Kettlebell swing with arms fully extended.jpg"
+ },
+ "band-row": {
+  "file": "band-row.jpg",
+  "source": "File:Woman using a seated cable row machine at the gym.jpg"
+ },
+ "glute-bridge": {
+  "file": "glute-bridge.jpg",
+  "source": "File:Setu Bandhasana, Heinz Grill 1992.jpg"
+ },
+ "goblet-squat": {
+  "file": "goblet-squat.jpg",
+  "source": "File:Racked Overhead Kettlebell Squat 1.jpg"
+ },
+ "hammer-curl": {
+  "file": "hammer-curl.jpg",
+  "source": "File:Close up of the woman's hands while she's doing bicep curls with dumbbells. (50425016047).jpg"
+ },
+ "lat-pulldown": {
+  "file": "lat-pulldown.jpg",
+  "source": "File:Diverging Lat Pulldown Machine.jpg"
+ },
+ "face-pull": {
+  "file": "face-pull.jpg",
+  "source": "File:Chest flies with cable machine - cable crossover flies.jpg"
+ },
+ "calf-raise": {
+  "file": "calf-raise.jpg",
+  "source": "File:DumbbellStandingCalfRaise.JPG"
+ },
+ "hanging-leg-raise": {
+  "file": "hanging-leg-raise.jpg",
+  "source": "File:Side Leg Raise.jpg"
+ },
+ "band-walk": {
+  "file": "band-walk.png",
+  "source": "File:Strength band.png"
+ },
+ "incline-press": {
+  "file": "incline-press.jpg",
+  "source": "File:US Navy 070227-N-0998G-003 Operations Specialist 3rd Class Greg Ivy, a native of Sacramento, Calif., incline presses two 30-pound dumbbells as Quartermaster Seaman Julian Marulanda, a native of Bridgeport, Conn., acts as spotte.jpg"
+ },
+ "bulgarian-squat": {
+  "file": "bulgarian-squat.jpg",
+  "source": "File:Marine Corps officer candidate participate in physical training.jpg"
+ },
+ "hero-1": {
+  "file": "hero-1.jpg",
+  "source": "File:Woman doing squat workout in gym with barbell.jpg"
+ },
+ "hero-2": {
+  "file": "hero-2.jpg",
+  "source": "File:Several athletes and coaches gather in a gym for a weightlifting competition.jpg"
+ }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "file": "01-mockups/01-home.svg",
+    "width": 1440,
+    "height": 2770,
+    "type": "mockup"
+  },
+  {
+    "file": "02-wireframes/01-home.svg",
+    "width": 1440,
+    "height": 2770,
+    "type": "wireframe"
+  },
+  {
+    "file": "01-mockups/02-exercises.svg",
+    "width": 1440,
+    "height": 1800,
+    "type": "mockup"
+  },
+  {
+    "file": "02-wireframes/02-exercises.svg",
+    "width": 1440,
+    "height": 1800,
+    "type": "wireframe"
+  },
+  {
+    "file": "01-mockups/03-exercise.svg",
+    "width": 1440,
+    "height": 1760,
+    "type": "mockup"
+  },
+  {
+    "file": "02-wireframes/03-exercise.svg",
+    "width": 1440,
+    "height": 1760,
+    "type": "wireframe"
+  },
+  {
+    "file": "01-mockups/04-diary.svg",
+    "width": 1440,
+    "height": 1440,
+    "type": "mockup"
+  },
+  {
+    "file": "02-wireframes/04-diary.svg",
+    "width": 1440,
+    "height": 1440,
+    "type": "wireframe"
+  },
+  {
+    "file": "01-mockups/05-progress.svg",
+    "width": 1440,
+    "height": 1940,
+    "type": "mockup"
+  },
+  {
+    "file": "02-wireframes/05-progress.svg",
+    "width": 1440,
+    "height": 1940,
+    "type": "wireframe"
+  },
+  {
+    "file": "01-mockups/06-profile.svg",
+    "width": 1440,
+    "height": 1420,
+    "type": "mockup"
+  },
+  {
+    "file": "02-wireframes/06-profile.svg",
+    "width": 1440,
+    "height": 1420,
+    "type": "wireframe"
+  },
+  {
+    "file": "01-mockups/07-login.svg",
+    "width": 1440,
+    "height": 980,
+    "type": "mockup"
+  },
+  {
+    "file": "02-wireframes/07-login.svg",
+    "width": 1440,
+    "height": 980,
+    "type": "wireframe"
+  },
+  {
+    "file": "01-mockups/08-register.svg",
+    "width": 1440,
+    "height": 1120,
+    "type": "mockup"
+  },
+  {
+    "file": "02-wireframes/08-register.svg",
+    "width": 1440,
+    "height": 1120,
+    "type": "wireframe"
+  }
+]

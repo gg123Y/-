@@ -1,0 +1,4 @@
+@layer reset,base,layout,components,pages,utilities;
+@layer base {
+ :root{--bg:#F5EFE6;--ink:#141414;--lime:#C6FF3D;--violet:#7B5EFF;--pink:#FF5C8A;--sky:#8ED5FF;--orange:#FF8A3D;--muted:#8A8578;--card:#FFFDF7;--border:2px solid var(--ink);--shadow:4px 4px 0 var(--ink);--spring:cubic-bezier(.2,.9,.3,1.2);--sans:'Manrope',Arial,sans-serif;--display:'Bricolage Grotesque','Manrope',sans-serif;--serif:'Instrument Serif',Georgia,serif;}
+}

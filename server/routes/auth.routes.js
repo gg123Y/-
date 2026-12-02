@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { wrap } from '../utils/errors.js';
+import { auth } from '../middleware/auth.js';
+import { rateLimiter } from '../middleware/rateLimiter.js';
+import * as controller from '../controllers/auth.js';
+const router=Router();
+router.post('/register',rateLimiter('register',3,3600000),wrap(controller.register));
+router.post('/login',rateLimiter('login',5,900000,true),wrap(controller.login));
+router.post('/refresh',wrap(controller.refresh));router.post('/logout',wrap(controller.logout));
+router.get('/me',auth,(req,res)=>res.json(req.user));
+export default router;

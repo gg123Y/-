@@ -1,0 +1,19 @@
+import { init } from '../app.js';
+import { requireUser } from '../auth.js';
+import { api } from '../api.js';
+import { $,h,icon,button,heading,empty,skeleton,showError,toast,modal,confirmAction,money,date,today,pluralize } from '../ui.js';
+import { workoutEditor } from '../workout-editor.js';
+await init();
+if(await requireUser()){
+ let month=new Date(),items=[];
+ const list=h('div',{class:'stack'}),label=h('span'),calendar=h('input',{type:'month',value:today().slice(0,7),class:'calendar-pop','aria-label':'Выбрать месяц'});
+ const controls=h('div',{class:'row'},h('div',{class:'month-control'},button('←',()=>changeMonth(-1),'small'),label,button('→',()=>changeMonth(1),'small')),calendar);
+ $('#main').replaceChildren(heading('Каждая тренировка имеет значение','ДНЕВНИК',button('Новая тренировка',()=>workoutEditor(null,load),'sticker','plus')),h('div',{class:'spread'},controls,h('span',{class:'section-kicker'},'твоя история силы')),h('br'),list);
+ function changeMonth(delta){month=new Date(month.getFullYear(),month.getMonth()+delta,1);calendar.value=month.getFullYear()+'-'+String(month.getMonth()+1).padStart(2,'0');load();}
+ calendar.addEventListener('change',()=>{if(calendar.value){month=new Date(calendar.value+'-01T12:00:00');load();}});
+ async function view(id){try{const w=await api('/workouts/'+id);const body=h('div',{class:'stack'},h('p',{},date(w.performed_at)+' · '+(w.duration_min||'—')+' мин'),w.notes?h('p',{},w.notes):null,w.exercises.map(ex=>h('section',{},h('h3',{},ex.title),h('div',{class:'readonly-sets'},ex.sets.map((s,i)=>h('p',{},`${i+1}. ${money(s.weight_kg)} кг × ${s.reps} · RPE ${s.rpe||'—'}${s.is_warmup?' · разминка':''}`))))),button('Редактировать',()=>{d.close();workoutEditor(w,load);},'sticker','edit'));const d=modal(w.title,body);}catch(error){toast(error.message,'error');}}
+ async function remove(w){if(!await confirmAction('Удалить «'+w.title+'»? Подходы тоже будут удалены.'))return;const before=items;items=items.filter(x=>x.id!==w.id);render();try{await api('/workouts/'+w.id,{method:'DELETE'});toast('Тренировка удалена');}catch(error){items=before;render();toast(error.message,'error');}}
+ function render(){list.replaceChildren(...items.map(w=>{const d=new Date(w.performed_at);return h('article',{class:'workout-card'},h('div',{class:'workout-date'},h('strong',{},d.getDate()),d.toLocaleDateString('ru-RU',{month:'short'})),h('div',{},h('h3',{},w.title),h('div',{class:'workout-stats'},h('span',{},(w.duration_min||'—')+' мин'),h('span',{},pluralize(w.exercise_count)),h('span',{},money(w.volume)+' кг')),h('div',{class:'row'},w.exercise_titles.slice(0,3).map(title=>h('span',{class:'chip'},title)),w.exercise_titles.length>3?h('span',{class:'chip'},'+'+(w.exercise_titles.length-3)):null)),h('div',{class:'row'},button('Открыть',()=>view(w.id),'small'),h('button',{type:'button',class:'icon-btn','aria-label':'Дублировать тренировку',onClick:async()=>{try{await api('/workouts/'+w.id+'/duplicate',{method:'POST'});month=new Date();toast('Копия добавлена на сегодня');load();}catch(error){toast(error.message,'error');}}},icon('copy')),h('button',{type:'button',class:'icon-btn','aria-label':'Удалить тренировку',onClick:()=>remove(w)},icon('trash'))));}));if(!items.length)list.append(empty('Здесь начинается твоя история','В этом месяце пока нет тренировок. Добавим первую?',button('Создать тренировку',()=>workoutEditor(null,load),'sticker','plus')));}
+ async function load(){label.textContent=month.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});calendar.value=month.getFullYear()+'-'+String(month.getMonth()+1).padStart(2,'0');skeleton(list,2);const from=calendar.value+'-01',last=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();try{items=await api('/workouts?from='+from+'&to='+calendar.value+'-'+last);list.removeAttribute('aria-busy');render();}catch(error){showError(list,error,load);}}
+ await load();
+}

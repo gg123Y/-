@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { auth } from '../middleware/auth.js';
+import { validateWorkout } from '../middleware/validator.js';
+import { wrap } from '../utils/errors.js';
+import * as service from '../services/workouts.js';
+const router=Router();router.use(auth);
+router.get('/',wrap(async(req,res)=>res.json(await service.listWorkouts(req.user.id,req.query.from,req.query.to))));
+router.get('/:id',wrap(async(req,res)=>res.json(await service.getWorkout(req.params.id,req.user.id))));
+router.post('/',wrap(async(req,res)=>{validateWorkout(req.body);res.status(201).json(await service.writeWorkout(req.user.id,req.body));}));
+router.put('/:id',wrap(async(req,res)=>{validateWorkout(req.body);res.json(await service.writeWorkout(req.user.id,req.body,req.params.id));}));
+router.delete('/:id',wrap(async(req,res)=>{await service.deleteWorkout(req.params.id,req.user.id);res.json({ok:true});}));
+router.post('/:id/duplicate',wrap(async(req,res)=>{const b=await service.getWorkout(req.params.id,req.user.id);b.performed_at=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Yekaterinburg'});b.title=(b.title+' · копия').slice(0,120);res.status(201).json(await service.writeWorkout(req.user.id,b));}));
+export default router;
