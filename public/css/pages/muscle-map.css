@@ -1,0 +1,53 @@
+@layer pages {
+ .muscle-map { --muscle-idle: #e4dfd4; --muscle-low: #e4f6b8; --muscle-mid: #d7f77c; margin-bottom: 24px; }
+ .muscle-header, .muscle-controls, .muscle-legend, .muscle-totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+ }
+ .muscle-header { justify-content: space-between; gap: 16px; }
+ .muscle-controls [aria-pressed="true"] { background: var(--lime); }
+ .muscle-status { margin-block: 10px; font-weight: 800; }
+ .muscle-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+ .muscle-layout > .skeleton { min-height: 210px; }
+ .muscle-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--bg);
+ }
+ .muscle-figures figure { width: min(100%, 150px); text-align: center; font-weight: 800; }
+ .muscle-figures svg { width: 100%; }
+ .muscle-silhouette { fill: var(--card); stroke: var(--ink); stroke-width: 1.4; }
+ .muscle-area, .muscle-legend i { fill: var(--muscle-idle); background: var(--muscle-idle); }
+ .muscle-area path { stroke: #817c70; stroke-width: .8; stroke-linejoin: round; }
+ .muscle-area[role="button"] { cursor: pointer; }
+ .muscle-area[aria-pressed="true"] path,
+ .muscle-area[role="button"]:hover path,
+ .muscle-area:focus-visible path { stroke: var(--ink); stroke-width: 2.4; }
+ .muscle-area:focus-visible { outline: none; }
+ .muscle-area:focus-visible path { stroke-dasharray: 3 2; }
+ .muscle-map [data-level="1"] { fill: var(--muscle-low); background: var(--muscle-low); }
+ .muscle-map [data-level="2"] { fill: var(--muscle-mid); background: var(--muscle-mid); }
+ .muscle-map [data-level="3"] { fill: var(--lime); background: var(--lime); }
+ .muscle-legend { margin-block: 12px; font-size: 12px; }
+ .muscle-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+ .muscle-legend i { width: 13px; height: 13px; border: 1px solid var(--ink); border-radius: 4px; }
+ .muscle-side { display: none; margin-bottom: 10px; }
+ .muscle-panel { display: grid; align-content: start; justify-items: start; gap: 8px; padding: 16px; border: var(--border); border-radius: 18px; min-width: 0; overflow-wrap: anywhere; }
+ .muscle-totals { gap: 6px 16px; }
+ .muscle-exercises { list-style: none; margin: 0; padding: 0; width: 100%; min-width: 0; }
+ .muscle-exercise { padding-block: 10px; border-top: 1px solid var(--muscle-idle); }
+ .muscle-exercise summary { cursor: pointer; }
+ .muscle-technique { font-weight: 800; text-decoration: underline; text-underline-offset: .15em; }
+ @media (max-width: 720px) {
+  .muscle-layout, .muscle-figures { grid-template-columns: minmax(0, 1fr); }
+  .muscle-side { display: flex; }
+  .muscle-figures[data-side="front"] [data-view="back"],
+  .muscle-figures[data-side="back"] [data-view="front"] { display: none; }
+ }
+}

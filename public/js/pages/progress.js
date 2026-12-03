@@ -2,9 +2,15 @@ import { init } from '../app.js';
 import { requireUser } from '../auth.js';
 import { api } from '../api.js';
 import { $,h,heading,money,date,icon,selectField,empty,link,showError } from '../ui.js';
+import { createMuscleMap } from '../muscle-map.js';
 import { barChart,lineChart,heatmap } from '../charts.js';
 await init();
 if(await requireUser()){
+ const metrics=h('div',{},h('div',{class:'skeleton','aria-label':'Загружаем показатели'}));
+ $('#main').replaceChildren(
+  heading('Вчера, сегодня, сильнее','ТВОЙ ПРОГРЕСС',h('span',{class:'section-kicker'},'маленькие шаги → большие ты')),
+  createMuscleMap(),metrics);
+
  async function load(){try{
   const [summary,records]=await Promise.all([api('/progress/summary'),api('/progress/records')]);
   const stats=h('div',{class:'stats-grid'},[['Всего тренировок',summary.total_workouts],['Дней подряд',summary.streak+' ↗'],['Объём за месяц, кг',money(summary.month_volume)],['Личных рекордов',summary.records]].map(([label,value])=>h('article',{class:'stat'},h('small',{},label),h('strong',{},value))));
@@ -17,8 +23,8 @@ if(await requireUser()){
   let request=0;
   async function draw(){const id=selector.querySelector('select').value;if(!id){line.replaceChildren(h('p',{class:'muted'},'Нет упражнений с историей.'));return;}const token=++request;try{const data=await api('/progress/exercise/'+id);if(token===request)line.replaceChildren(lineChart(data));}catch(error){showError(line,error,draw);}}
   selector.addEventListener('change',draw);search.addEventListener('input',()=>{const q=search.value.toLocaleLowerCase('ru');const s=selector.querySelector('select');s.replaceChildren(...records.filter(r=>r.title.toLocaleLowerCase('ru').includes(q)).map(r=>h('option',{value:r.exercise_id},r.title)));draw();});
-  $('#main').replaceChildren(heading('Вчера, сегодня, сильнее','ТВОЙ ПРОГРЕСС',h('span',{class:'section-kicker'},'маленькие шаги → большие ты')),stats,chart,h('section',{class:'section'},h('div',{class:'section-top'},h('h2',{},'ТВОИ РЕКОРДЫ'),h('span',{class:'chip'},'Формула Эпли · без разминки')),recordGrid),dynamic,h('section',{class:'chart-box'},h('div',{class:'spread'},h('h3',{},'Ритм твоего движения'),h('span',{class:'chip'},'90 дней')),heatmap(summary.dates),h('p',{class:'muted'},summary.favorite_muscle?'Чаще всего ты тренируешь: '+summary.favorite_muscle+'.':'Всё начинается с первой тренировки.')));
+  metrics.replaceChildren(stats,chart,h('section',{class:'section'},h('div',{class:'section-top'},h('h2',{},'ТВОИ РЕКОРДЫ'),h('span',{class:'chip'},'Формула Эпли · без разминки')),recordGrid),dynamic,h('section',{class:'chart-box'},h('div',{class:'spread'},h('h3',{},'Ритм твоего движения'),h('span',{class:'chip'},'90 дней')),heatmap(summary.dates),h('p',{class:'muted'},summary.favorite_muscle?'Чаще всего ты тренируешь: '+summary.favorite_muscle+'.':'Всё начинается с первой тренировки.')));
   await draw();
- }catch(error){showError($('#main'),error,load);}}
+ }catch(error){showError(metrics,error,load);}}
  await load();
 }

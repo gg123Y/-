@@ -1,8 +1,14 @@
 import { Router } from 'express';
 import { auth } from '../middleware/auth.js';
 import { query } from '../db/pool.js';
-import { wrap } from '../utils/errors.js';
+import { muscleMap } from '../services/muscle-map.js';
+import { fail, wrap } from '../utils/errors.js';
 const router=Router();router.use(auth);
+router.get('/muscle-map', wrap(async (req, res) => {
+  const { days = '30' } = req.query;
+  if (!['7', '30', '90'].includes(days)) fail(422, 'Выберите период: 7, 30 или 90 дней');
+  res.set('Cache-Control', 'no-store').json(await muscleMap(req.user.id, Number(days)));
+}));
 router.get('/summary',wrap(async(req,res)=>{
   const id=req.user.id;
   const [weekly,totals,dates,favorite]=await Promise.all([

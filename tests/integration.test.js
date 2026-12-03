@@ -54,6 +54,76 @@ test('Реальные API-сценарии PostgreSQL',async t=>{
   await agent.delete('/api/workouts/'+workoutId).expect(200);await agent.delete('/api/workouts/'+copy.body.id).expect(200);
   const noRecords=await agent.get('/api/progress/records').expect(200);assert.equal(noRecords.body.length,0);
  });
+ await t.test('Карта прокачки: периоды, роли, история весов и изоляция дневника',async()=>{
+  const endpoint='/api/progress/muscle-map';
+  const shoulders=result=>result.body.groups.find(group=>group.slug==='shoulders');
+  await request(app).get(endpoint).expect(401);
+  await agent.get(endpoint+'?days=14').expect(422);
+  const empty=await agent.get(endpoint).expect(200);
+  assert.equal(empty.body.has_workouts,false);
+  assert.equal(shoulders(empty).sets,0);
+
+  const lookup=async slug=>(await agent.get('/api/exercises/'+slug).expect(200)).body.id;
+  const [press,bench,pushups]=await Promise.all(['dumbbell-press','bench-press','push-ups'].map(lookup));
+  const links=await pool.query(`SELECT em.is_primary FROM exercise_muscles em
+    JOIN muscle_groups m ON m.id=em.muscle_group_id WHERE em.exercise_id=$1 AND m.slug='shoulders'`,[bench]);
+  assert.equal(links.rowCount,0);
+  await pool.query(`INSERT INTO exercise_muscles(exercise_id,muscle_group_id,is_primary)
+    SELECT $1,id,false FROM muscle_groups WHERE slug='shoulders'`,[bench]);
+  const day=offset=>{
+   const value=new Date(empty.body.today+'T12:00:00Z');
+   value.setUTCDate(value.getUTCDate()-offset);
+   return value.toISOString().slice(0,10);
+  };
+  const entry=(id,...sets)=>({exercise_id:id,sets:sets.map(([weight_kg,is_warmup=false])=>({weight_kg,is_warmup,reps:8}))});
+  const first={...payload(),performed_at:day(10),exercises:[entry(press,[40],[45]),entry(press,[41]),entry(bench,[25]),entry(pushups,[0])]};
+  const last={...payload(),performed_at:day(8),exercises:[entry(press,[50],[80,true]),entry(pushups,[0])]};
+  let firstId,lastId;
+  try {
+   firstId=(await agent.post('/api/workouts').send(first).expect(201)).body.id;
+   lastId=(await agent.post('/api/workouts').send(last).expect(201)).body.id;
+   const result=await agent.get(endpoint).expect(200);
+   const group=shoulders(result);
+   assert.equal(group.sets,4);
+   assert.equal(group.workouts,2);
+   assert.equal(group.last_date,day(8));
+   assert.deepEqual(group.exercises.map(ex=>[ex.slug,ex.is_primary,ex.sets]),[
+    ['dumbbell-press',true,4],['bench-press',false,1]
+   ]);
+   assert.deepEqual(group.exercises[0].history,[{performed_at:day(10),weight:45},{performed_at:day(8),weight:50}]);
+   assert.deepEqual(result.body.groups.find(g=>g.slug==='chest').exercises.find(ex=>ex.slug==='push-ups').history.map(point=>point.weight),[0,0]);
+
+   const week=await agent.get(endpoint+'?days=7').expect(200);
+   assert.equal(shoulders(week).sets,0);
+   assert.equal(shoulders(week).last_date,day(8));
+   assert.deepEqual(shoulders(week).exercises,[]);
+   assert.equal(shoulders(await agent.get(endpoint+'?days=90').expect(200)).sets,4);
+   const isolated=await other.get(endpoint+'?user_id='+userId).expect(200);
+   assert.equal(isolated.body.has_workouts,false);
+   assert.equal(shoulders(isolated).last_date,null);
+
+   last.exercises[0]=entry(press,[80,true]);
+   await agent.put('/api/workouts/'+lastId).send(last).expect(200);
+   const edited=shoulders(await agent.get(endpoint).expect(200));
+   assert.equal(edited.sets,3);
+   assert.equal(edited.workouts,1);
+   assert.equal(edited.last_date,day(10));
+
+   first.exercises=first.exercises.filter(ex=>ex.exercise_id!==press);
+   await agent.put('/api/workouts/'+firstId).send(first).expect(200);
+   const secondaryOnly=shoulders(await agent.get(endpoint).expect(200));
+   assert.equal(secondaryOnly.sets,0);
+   assert.equal(secondaryOnly.last_date,day(10));
+   assert.deepEqual(secondaryOnly.exercises.map(ex=>ex.is_primary),[false]);
+   await agent.delete('/api/workouts/'+firstId).expect(200);
+   firstId=null;
+   assert.equal(shoulders(await agent.get(endpoint).expect(200)).last_date,null);
+  } finally {
+   for(const id of [firstId,lastId].filter(Boolean)) await agent.delete('/api/workouts/'+id).expect(200);
+   await pool.query(`DELETE FROM exercise_muscles em USING muscle_groups m
+     WHERE em.exercise_id=$1 AND m.id=em.muscle_group_id AND m.slug='shoulders'`,[bench]);
+  }
+ });
  await t.test('Refresh вращается, старый refresh отклоняется',async()=>{
   const login=await agent.post('/api/auth/login').send({email,password:'Testpass123'}).expect(200);const old=login.headers['set-cookie'].find(x=>x.startsWith('refresh_token=')).split(';')[0];
   await agent.post('/api/auth/refresh').expect(200);await request(app).post('/api/auth/refresh').set('Cookie',old).expect(401);await agent.get('/api/auth/me').expect(200);
